@@ -1,0 +1,320 @@
+/* ===========================
+   Barbearia do Lucas — CSS
+=========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Raleway:wght@300;400;600;700&display=swap');
+
+:root {
+  --dourado:        #b4873c;
+  --dourado-hover:  #c99840;
+  --fundo:          #0e0e0e;
+  --fundo-card:     #141008;
+  --fundo-hover:    #1a1208;
+  --borda:          #2a2010;
+  --texto:          #f0ece4;
+  --texto-muted:    #9a8f7e;
+  --texto-fraco:    #6e655a;
+  --whatsapp:       #25D366;
+  --whatsapp-hover: #1fb855;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Raleway', Arial, sans-serif;
+  background-color: var(--fundo);
+  color: var(--texto);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* ---- HERO ---- */
+
+.hero {
+  width: 100%;
+  padding: 64px 40px 52px;
+  text-align: center;
+  border-bottom: 1px solid var(--borda);
+  background: radial-gradient(ellipse at 50% 0%, rgba(180,135,60,0.1) 0%, transparent 65%);
+}
+
+.hero-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--dourado);
+  border: 1px solid rgba(180,135,60,0.3);
+  padding: 6px 18px;
+  border-radius: 2px;
+  margin-bottom: 24px;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 52px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--texto);
+  margin-bottom: 14px;
+  letter-spacing: -0.5px;
+}
+
+.hero-title span { color: var(--dourado); }
+
+.hero-sub {
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--texto-muted);
+  letter-spacing: 1px;
+  margin-bottom: 32px;
+}
+
+.hero-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 32px;
+}
+
+.hero-divider span {
+  display: block;
+  width: 60px;
+  height: 1px;
+  background: rgba(180,135,60,0.3);
+}
+
+.hero-divider i { font-size: 20px; color: var(--dourado); }
+
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--dourado);
+  color: #0e0e0e;
+  font-family: 'Raleway', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 14px 32px;
+  border-radius: 2px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.cta-btn:hover { background: var(--dourado-hover); }
+.cta-btn i { font-size: 18px; }
+
+/* ---- SEÇÕES ---- */
+
+.section {
+  width: 100%;
+  max-width: 960px;
+  padding: 56px 40px;
+  border-bottom: 1px solid var(--borda);
+}
+
+.section-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--dourado);
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--texto);
+  margin-bottom: 32px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--borda);
+}
+
+/* ---- GALERIA ---- */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.gallery img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid var(--borda);
+  filter: brightness(0.88);
+  display: block;
+  transition: transform 0.4s ease, filter 0.3s ease;
+}
+
+.gallery img:hover {
+  transform: scale(1.04);
+  filter: brightness(1);
+}
+
+/* ---- LISTA DE CORTES ---- */
+
+.cortes-lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cortes {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 24px;
+  background: var(--fundo-card);
+  border: 1px solid var(--borda);
+  border-radius: 4px;
+  transition: border-color 0.2s, background 0.2s;
+  cursor: default;
+}
+
+.cortes:hover {
+  background: var(--fundo-hover);
+  border-color: rgba(180,135,60,0.4);
+}
+
+.corte-icon {
+  width: 46px;
+  height: 46px;
+  background: rgba(180,135,60,0.1);
+  border: 1px solid rgba(180,135,60,0.25);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.corte-icon i { font-size: 22px; color: var(--dourado); }
+
+.corte-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+
+.corte-nome {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--texto);
+}
+
+.corte-desc {
+  font-size: 12px;
+  color: var(--texto-fraco);
+  font-weight: 300;
+  letter-spacing: 0.4px;
+}
+
+.corte-preco {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--dourado);
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+/* ---- INFO STRIP ---- */
+
+.info-strip {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--borda);
+  border-bottom: 1px solid var(--borda);
+  margin-bottom: 80px;
+}
+
+.info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 28px 32px;
+  border-right: 1px solid var(--borda);
+}
+
+.info-item:last-child { border-right: none; }
+
+.info-item > i { font-size: 24px; color: var(--dourado); margin-top: 2px; flex-shrink: 0; }
+
+.info-item > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.info-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--texto-fraco);
+}
+
+.info-value {
+  font-size: 14px;
+  color: var(--texto-muted);
+  font-weight: 400;
+}
+
+/* ---- BOTÃO FLUTUANTE ---- */
+
+@keyframes flutuar {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(-10px); }
+}
+
+.agenda {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--whatsapp);
+  color: #fff;
+  font-family: 'Raleway', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 14px 24px;
+  border-radius: 40px;
+  text-decoration: none;
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 9999;
+  box-shadow: 0 6px 24px rgba(37,211,102,0.35);
+  animation: flutuar 2s ease-in-out infinite alternate;
+  transition: background 0.2s;
+}
+
+.agenda:hover { background: var(--whatsapp-hover); }
+.agenda i { font-size: 20px; }
+
+/* ---- RESPONSIVO ---- */
+
+@media (max-width: 640px) {
+  .hero-title { font-size: 36px; }
+  .gallery { grid-template-columns: repeat(2, 1fr); }
+  .info-strip { grid-template-columns: 1fr; }
+  .info-item { border-right: none; border-bottom: 1px solid var(--borda); padding: 20px 24px; }
+  .info-item:last-child { border-bottom: none; }
+  .section { padding: 40px 20px; }
+  .agenda { font-size: 12px; padding: 12px 18px; bottom: 20px; right: 16px; }
+}
